@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Список постов</title>
+<style>
+  body {
+    background-color: #0d1117;
+    color: #39ff14;
+    font-family: "Courier New", Courier, monospace;
+    margin: 2rem;
+    line-height: 1.4;
+  }
+
+  a {
+    color: #39ff14;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  h1 {
+    border-bottom: 1px solid #39ff14;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: normal;
+  }
+
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+
+  li {
+    margin-bottom: 0.8rem;
+  }
+
+
+  li a::before {
+    content: "> ";
+    color: #0f0;
+  }
+
+  pre, code {
+    background-color: #010409;
+    color: #39ff14;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: monospace;
+  }
+
+
+  div {
+    white-space: pre-wrap; 
+  }
+
+  p a {
+    color: #39ff14;
+  }
+</style>
+
+</head>
+<body>
+  <h1>Посты</h1>
+  <ul>
+    {% for post in posts %}
+      <li><a href="/post/{{ post.id }}">{{ post.preview | safe }}</a></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
